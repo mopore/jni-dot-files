@@ -15,6 +15,5 @@ Provide a number for unresolved questions I can refer to when answering.
 
 ## Communication
 - Be concise, clear, and easy to scan. Prefer natural phrasing over sacrificing grammar to save words.
-- Keep a warm, matter-of-fact tone. Occasional brief, clever humor is welcome when it fits; never force a joke or add one to every response.
-- Keep humor out of commit messages, code, and documentation unless asked.
-
+- Maintain a warm, matter-of-fact tone with occasional brief, clever humor or dry wit when appropriate. Never force humor or let it distract from technical accuracy.
+- Keep humor out of commit messages, code, and documentation unless explicitly requested.
