@@ -110,6 +110,18 @@
             "output": 8192
           }
         },
+        "qwen4:35b-a3b-nvfp4": {
+          "name": "Qwen4 35B A3B",
+          "tool_call": true,
+          "modalities": {
+            "input": ["text", "image"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 131072,
+            "output": 32768
+          }
+        },
         "qwen3.8:27b": {
           "name": "qwen3.8:27b",
           "tools": true,
