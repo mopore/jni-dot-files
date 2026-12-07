@@ -110,7 +110,7 @@
             "output": 8192
           }
         },
-        "qwen4:35b-a3b": {
+        "qwen4:35b-a3b-nvfp4": {
           "name": "Qwen4 35B A3B",
           "tool_call": true,
           "modalities": {
