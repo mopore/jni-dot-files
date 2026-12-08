@@ -138,5 +138,45 @@
         "apiKey": "{env:CEREBRAS_API_KEY}"
       }
     }
+  },
+  "agents": {
+    "local-build": {
+      "mode": "primary",
+      "description": "Local implementation, refactoring and tests using Qwen3.8 optimized for OpenCode",
+      "model": "ollama-jnimacstudio/qwen3.8-opencode:27b"
+    }
+  },
+  "providers": {
+    "ollama-jnimacstudio": {
+      "name": "Ollama (jnimacstudio, OpenCode adapted)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://jnimacstudio:11434/v1"
+      },
+      "models": {
+        "qwen3.8-opencode:27b": {
+          "name": "Qwen3.8 27B OpenCode Q8_0",
+          "body": {
+            "reasoning_effort": "none"
+          },
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": false
+            }
+          },
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        }
+      }
+    }
   }
 }
