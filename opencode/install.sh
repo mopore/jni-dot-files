@@ -34,3 +34,7 @@ echo "Use: \"opencode run < instructions.md\" to paste instructions"
 echo "Use: \"Ctrl+X, T\" to toggle thinking blocks"
 echo
 echo "For Cerebras add API Key as \"CEREBRAS_API_KEY\" in \$ZSH_CUSTOM/extra_envs.zsh"
+echo
+echo "Ollama pull commands:"
+echo "  ollama pull qwen4:35b-a3b-nvfp4"
+echo "  ollama pull qwen4:35b-a3b-dflash2-nvfp4"
