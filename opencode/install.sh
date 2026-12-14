@@ -34,3 +34,24 @@ echo "Use: \"opencode run < instructions.md\" to paste instructions"
 echo "Use: \"Ctrl+X, T\" to toggle thinking blocks"
 echo
 echo "For Cerebras add API Key as \"CEREBRAS_API_KEY\" in \$ZSH_CUSTOM/extra_envs.zsh"
+echo
+echo "Ollama models referenced by opencode.jsonc:"
+echo
+echo "Ollama (nzxtlinux):"
+echo "  ollama pull jni-qwen3-coder"
+echo "  ollama pull jni-devstral-small"
+echo
+echo "Ollama (MacBook):"
+echo "  ollama pull gemma4:26b"
+echo "  ollama pull gpt-oss:20b"
+echo "  ollama pull qwen3.8:27b"
+echo "  ollama pull jni-qwen3-coder"
+echo
+echo "Ollama (jnimacstudio):"
+echo "  ollama pull gemma4:26b"
+echo "  ollama pull gemma4:31b"
+echo "  ollama pull gpt-oss:120b"
+echo "  ollama pull jni-qwen3-coder-next"
+echo "  ollama pull qwen4:35b-a3b-nvfp4"
+echo "  ollama pull qwen4:35b-a3b-dflash2-nvfp4"
+echo "  ollama pull qwen3.8:27b"
