@@ -1,0 +1,22 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "enabled_providers": ["azure"],
+  "providers": {
+    "azure": {
+      "name": "Azure EU",
+      "settings": {
+        "resourceName": "{env:AZURE_OPENAI_EU_RESOURCE_NAME}",
+        "apiKey": "{env:AZURE_OPENAI_EU_API_KEY}"
+      }
+    }
+  },
+  "model": "azure/gpt-6.1-sol",
+  "small_model": "azure/gpt-6-luna",
+  "default_agent": "plan",
+  "agent": {
+    "plan": { "model": "azure/gpt-6.1-sol", "variant": "high" },
+    "build": { "model": "azure/gpt-6-luna", "variant": "high" },
+    "explore": { "model": "azure/gpt-6-luna", "textVerbosity": "low" },
+    "general": { "model": "azure/gpt-6.1-sol", "variant": "medium", "textVerbosity": "low" }
+  }
+}
