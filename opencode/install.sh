@@ -4,19 +4,17 @@ set -euo pipefail
 
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 
-if (( $# > 1 )); then
-	echo "Usage: $0 [github|azure]" >&2
+if (( $# != 0 )); then
+	echo "Usage: $0" >&2
 	exit 2
 fi
-profile=${1:-github}
-if (( $# == 0 )) && [[ -t 0 ]]; then
-	printf '1) GitHub Copilot (existing multi-provider setup)\n2) Azure OpenAI (Azure only)\n'
-	read -r -p "Choose a profile [1]: " profile
-fi
+
+profile=$(printf '%s\n' 'default (github)' 'azure' |
+	fzf --layout=reverse --no-sort --prompt='OpenCode profile > ')
 case "$profile" in
-	1|github|"") config=opencode.jsonc ;;
-	2|azure) config=opencode-azure.jsonc ;;
-	*) echo "Choose github or azure." >&2; exit 2 ;;
+	'default (github)') config=opencode.jsonc ;;
+	azure) config=opencode-azure.jsonc ;;
+	*) exit 1 ;;
 esac
 if [[ ! -r "$config" ]]; then
 	echo "Cannot read $config" >&2
