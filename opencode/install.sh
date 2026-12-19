@@ -64,6 +64,10 @@ cp -r ./skills/ "$OPEN_CODE_CONFIG_DIR/skills"
 #
 # cp -r ./agent "$OPEN_CODE_CONFIG_DIR/agent"
 
+# Restart the background server to pick up configuration
+# and environment variable changes.
+opencode service restart
+
 echo "OpenCode configuration has been installed!"
 echo
 echo "Use: \"opencode --continue\" to continue last session"
