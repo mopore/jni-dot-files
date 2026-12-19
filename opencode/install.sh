@@ -21,6 +21,26 @@ if [[ ! -r "$config" ]]; then
 	exit 1
 fi
 
+if [[ "$profile" == azure ]]; then
+	missing=()
+	[[ -n "${AZURE_RESOURCE_NAME:-}" ]] || missing+=(AZURE_RESOURCE_NAME)
+	[[ -n "${AZURE_API_KEY:-}" ]] || missing+=(AZURE_API_KEY)
+	if (( ${#missing[@]} )); then
+		{
+			echo "Azure profile not installed. Missing: ${missing[*]}"
+			echo 'Export the missing variables in $ZSH_CUSTOM/extra_envs.zsh or your shell environment:'
+			for name in "${missing[@]}"; do
+				case "$name" in
+					AZURE_RESOURCE_NAME) echo '  export AZURE_RESOURCE_NAME="<resource name without .openai.azure.com>"' ;;
+					AZURE_API_KEY) echo '  export AZURE_API_KEY="<Azure OpenAI API key>"' ;;
+				esac
+			done
+			echo 'Reload your shell and rerun the installer.'
+		} >&2
+		exit 1
+	fi
+fi
+
 OPEN_CODE_CONFIG_DIR="${HOME}/.config/opencode"
 
 if [ ! -d "$OPEN_CODE_CONFIG_DIR" ]; then
@@ -51,7 +71,7 @@ echo "Use: \"opencode run < instructions.md\" to paste instructions"
 echo "Use: \"Ctrl+X, T\" to toggle thinking blocks"
 echo
 if [[ "$config" == opencode-azure.jsonc ]]; then
-	echo "Azure only: use /connect → Azure → API key with your EU resource name and key."
+	echo "Azure only: OpenCode reads AZURE_RESOURCE_NAME and AZURE_API_KEY from the environment."
 	echo "Check the selected deployment with /models before sending code."
 else
 	echo "Use: \"opencode auth login\" to login with GitHub"
