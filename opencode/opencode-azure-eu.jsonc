@@ -3,9 +3,10 @@
   "enabled_providers": ["azure"],
   "providers": {
     "azure": {
+      "name": "Azure EU",
       "settings": {
-        "resourceName": "{env:OPENCODE_AZURE_RESOURCE_NAME}",
-        "apiKey": "{env:OPENCODE_AZURE_API_KEY}"
+        "resourceName": "{env:AZURE_OPENAI_EU_RESOURCE_NAME}",
+        "apiKey": "{env:AZURE_OPENAI_EU_API_KEY}"
       }
     }
   },

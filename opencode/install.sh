@@ -9,11 +9,11 @@ if (( $# != 0 )); then
 	exit 2
 fi
 
-profile=$(printf '%s\n' 'default (github)' 'azure' |
+profile=$(printf '%s\n' 'default (github)' 'Azure EU' |
 	fzf --layout=reverse --no-sort --prompt='OpenCode profile > ')
 case "$profile" in
 	'default (github)') config=opencode.jsonc ;;
-	azure) config=opencode-azure.jsonc ;;
+	'Azure EU') config=opencode-azure-eu.jsonc ;;
 	*) exit 1 ;;
 esac
 if [[ ! -r "$config" ]]; then
@@ -21,18 +21,18 @@ if [[ ! -r "$config" ]]; then
 	exit 1
 fi
 
-if [[ "$profile" == azure ]]; then
+if [[ "$profile" == 'Azure EU' ]]; then
 	missing=()
-	[[ -n "${OPENCODE_AZURE_RESOURCE_NAME:-}" ]] || missing+=(OPENCODE_AZURE_RESOURCE_NAME)
-	[[ -n "${OPENCODE_AZURE_API_KEY:-}" ]] || missing+=(OPENCODE_AZURE_API_KEY)
+	[[ -n "${AZURE_OPENAI_EU_RESOURCE_NAME:-}" ]] || missing+=(AZURE_OPENAI_EU_RESOURCE_NAME)
+	[[ -n "${AZURE_OPENAI_EU_API_KEY:-}" ]] || missing+=(AZURE_OPENAI_EU_API_KEY)
 	if (( ${#missing[@]} )); then
 		{
-			echo "Azure profile not installed. Missing: ${missing[*]}"
+			echo "Azure EU profile not installed. Missing: ${missing[*]}"
 			echo 'Export the missing variables in $ZSH_CUSTOM/extra_envs.zsh or your shell environment:'
 			for name in "${missing[@]}"; do
 				case "$name" in
-					OPENCODE_AZURE_RESOURCE_NAME) echo '  export OPENCODE_AZURE_RESOURCE_NAME="<resource name without .openai.azure.com>"' ;;
-					OPENCODE_AZURE_API_KEY) echo '  export OPENCODE_AZURE_API_KEY="<Azure OpenAI API key>"' ;;
+					AZURE_OPENAI_EU_RESOURCE_NAME) echo '  export AZURE_OPENAI_EU_RESOURCE_NAME="<resource name without .openai.azure.com>"' ;;
+					AZURE_OPENAI_EU_API_KEY) echo '  export AZURE_OPENAI_EU_API_KEY="<Azure OpenAI EU API key>"' ;;
 				esac
 			done
 			echo 'Reload your shell and rerun the installer.'
@@ -70,8 +70,8 @@ echo "Use: \"opencode --continue\" to continue last session"
 echo "Use: \"opencode run < instructions.md\" to paste instructions"
 echo "Use: \"Ctrl+X, T\" to toggle thinking blocks"
 echo
-if [[ "$config" == opencode-azure.jsonc ]]; then
-	echo "Azure only: OpenCode reads OPENCODE_AZURE_RESOURCE_NAME and OPENCODE_AZURE_API_KEY from the environment."
+if [[ "$config" == opencode-azure-eu.jsonc ]]; then
+	echo "Azure EU: OpenCode reads AZURE_OPENAI_EU_RESOURCE_NAME and AZURE_OPENAI_EU_API_KEY from the environment."
 	echo "Check the selected deployment with /models before sending code."
 else
 	echo "Use: \"opencode auth login\" to login with GitHub"
