@@ -37,6 +37,18 @@
         "baseURL": "http://nzxtlinux:11434/v1"
       },
       "models": {
+        "muse-glimmer-1.5:30b-q4_K": {
+          "name": "Muse Glimmer 1.5 30B Q4_K",
+          "tool_call": true,
+          "modalities": {
+            "input": ["text", "image"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 32768,
+            "output": 8192
+          }
+        },
         "jni-qwen3-coder": {
           "name": "JNI's Qwen3 Coder 30",
           "tools": true,
@@ -93,6 +105,18 @@
         "baseURL": "http://jnimacstudio:11434/v1"
       },
       "models": {
+        "muse-glimmer-1.5:30b-nvfp4": {
+          "name": "Muse Glimmer 1.5 30B NVFP4",
+          "tool_call": true,
+          "modalities": {
+            "input": ["text", "image"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 131072,
+            "output": 32768
+          }
+        },
         "gemma4:26b": {
           "name": "gemma4:26b"
         },
